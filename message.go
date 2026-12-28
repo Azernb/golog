@@ -2089,8 +2089,8 @@ func bytesAsString(val []byte) string {
 // The logged string is truncated at maxNumRunes runes.
 // Only the first maxNumRunes runes are checked for valid UTF-8,
 // so a text cut within a rune after them is still logged as text.
-// If maxNumRunes is <= 0 then the bytes are logged as is.
-// See Message.StrBytes.
+// If maxNumRunes is <= 0 then all bytes are checked and logged
+// without truncation like with Message.StrBytes.
 func (m *Message) StrBytesMax(key string, val []byte, maxNumRunes int) *Message {
 	if maxNumRunes <= 0 {
 		return m.StrBytes(key, val)
